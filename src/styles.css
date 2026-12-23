@@ -785,3 +785,63 @@ h6 {
     gap: 0.75rem;
   }
 }
+/* CV reading layout */
+html{--ink:#15293e;--accent:#006962;--paper:#f5f8fa;--line:#cbd9df;--surface:white}
+html[data-theme=dark]{--ink:#edf5ff;--accent:#73ede2;--paper:#08091c;--line:#354155;--surface:#14162d}
+body,body>header,#mobile-menu{background:var(--paper);color:var(--ink)}
+body>header{border-bottom:1px solid var(--line)}
+body>header nav{padding-block:10px}
+body>header button,.cv-links>*{min-height:44px;min-width:44px}
+body main>section,footer{scroll-margin-top:70px;padding-block:56px;overflow-wrap:anywhere}
+html:not([data-theme=dark]) :is(.section-dark,.section-gradient,.section-alt,footer,.glass,.career-path-btn){background:var(--surface);border-color:var(--line);box-shadow:none}
+html:not([data-theme=dark]) :is(.nav-link,[class*="text-slate-200"],[class*="text-white"]):not(.code-editor *,.publication-slide *){color:#344961}
+html:not([data-theme=dark]) :is(.neon-text,.text-cyber-cyan,.text-electric-purple):not(.code-editor *){background-image:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+html:not([data-theme=dark]) :is(.career-path-btn.active,[data-i18n="nav.contact"],.text-deep-space){background:#006962;color:white;box-shadow:none}
+html:not([data-theme=dark]) .hamburger-line{background:#15293e}
+html:not([data-theme=dark]) .glow-border:before{display:none}
+body .phone-spoiler{filter:none;opacity:1}
+body .phone-spoiler:before{display:none}
+body :is(.animate-on-scroll,.slide-card,.timeline-flip-card){opacity:1!important;transform:none!important;transition:none}
+#hero{padding:clamp(104px,10vw,148px) 6% 46px;background:var(--paper)}
+.cv-intro{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.55fr 1fr;gap:20px 6%;align-items:center}
+.cv-intro img{grid-area:1/2/3/3;width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:70% 25%;border-radius:24px}
+.cv-name{align-self:end}
+.cv-name p{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:13px}
+.cv-name h1{font-size:clamp(44px,6.6vw,86px);font-weight:700;letter-spacing:-.06em;line-height:1.1}
+.cv-summary{align-self:start}
+.cv-summary h2{color:var(--accent);font-weight:600;line-height:1.2;font-size:clamp(23px,2.4vw,32px);text-wrap:balance}
+.cv-summary p{line-height:1.65;margin:16px 0 24px;max-width:57ch}
+.cv-links{display:flex;flex-wrap:wrap;gap:8px}
+.cv-links>*{display:grid;place-items:center;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.cv-links a:first-child{background:var(--accent);color:var(--paper);border-color:transparent}
+#theme{font-size:24px;padding:0}
+.cv-intro dl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.65fr;border-top:1px solid var(--line);padding-top:20px;margin-top:16px;gap:14px}
+.cv-intro dl div{display:flex;flex-direction:column-reverse;justify-content:end;font-size:15px}
+.cv-intro dd{font:700 36px 'Space Grotesk',sans-serif;color:var(--accent)}
+@media(max-width:1099px){
+body header .hidden.md\:flex{display:none}
+body header .flex.md\:hidden{display:flex}
+body #mobile-menu.active{display:flex;overflow:auto;padding:80px 0 24px;justify-content:safe center}
+}
+@media(max-width:740px){
+#hero{padding:96px 5% 30px}
+.cv-intro{grid-template-columns:1fr 24%;gap:20px 8px}
+.cv-intro img{grid-area:1/2;aspect-ratio:1;border-radius:50%}
+.cv-name{align-self:center}
+.cv-name h1{font-size:clamp(32px,9vw,54px)}
+.cv-name p{font-size:11px}
+.cv-summary{grid-column:1/-1}
+.cv-links a{font-size:14px;padding:0 10px}
+.cv-intro dl{gap:10px;grid-template-columns:1fr 1.1fr 1.55fr}
+.cv-intro dl div{font-size:13px;line-height:1.4}
+.cv-intro dd{font-size:26px}
+body main>section{padding-block:34px}
+body main h2:not(.cv-summary h2){font-size:30px}
+body .career-path-buttons{gap:6px;margin-bottom:24px}
+body .career-path-btn{padding:10px;min-height:44px}
+body .career-path-btn svg{display:none}
+body .timeline-flip-card p{font-size:16px;line-height:1.6}
+body .glass{min-width:0}
+body header nav{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
