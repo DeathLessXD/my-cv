@@ -12,15 +12,15 @@ const translations = {
     'nav.contact': 'Kontakt',
 
     // Hero
-    'hero.role': 'IT Team Leader | Specjalista od Chaosu & Adaptacji',
-    'hero.tagline': 'Mniej copy-paste. Więcej kreatywności.',
+    'hero.role': 'Lider zespołów IT i koordynator projektów e-commerce',
+    'hero.tagline': 'W Beliani prowadziłem zespół HTML/CSS. Wspólnie z marketingiem i programistami rozwijałem CRM, planowałem wdrożenia i testowałem nowe funkcje.',
     'hero.tagline_sub': 'Less copy-paste. More creativity.',
     'hero.cta': 'Poznaj mnie',
     'hero.linkedin': 'LinkedIn',
     'hero.linkedin_label': 'Połącz się ze mną',
     'hero.stat.years': 'lat doświadczenia',
-    'hero.stat.countries': 'krajów współpracy',
-    'hero.stat.focus': 'driven automation',
+    'hero.stat.countries': 'rynków europejskich',
+    'hero.stat.focus': 'czasu na wybrane procesy po automatyzacji',
 
     // Manifesto
     'manifesto.title': 'Moje Podejście',
@@ -76,13 +76,13 @@ const translations = {
     'timeline.kopalnia.desc': 'Budowanie platformy edukacyjnej, rozwój produktu, zarządzanie zespołem startupowym.',
 
     // Timeline tabs
-    'timeline.tab.leadership': 'Doświadczenie LIDERSKIE',
+    'timeline.tab.leadership': 'Zarządzanie',
     'timeline.tab.it': 'Doświadczenie IT',
     'timeline.tab.graphic': 'Grafika komputerowa | DTP',
 
     // Leadership Path
     'timeline.lead.beliani.role': 'Project Manager HTML/CSS Team Leader',
-    'timeline.lead.beliani.desc': 'Zarządzanie zespołem | Prowadzenie spotkań 1:1 | Tworzenie harmonogramów pracy | Rozwój zawodowy pracownika | Budowanie Chrome Extension | Tworzenie automatyzacji | Międzynarodowa współpraca z Copywriterami z 18 krajów | Rozpisywanie zadań | Tworzenie dokumentacji | Komunikacja | QA',
+    'timeline.lead.beliani.desc': 'Ustalałem priorytety w Jira i Trello, koordynowałem kampanie na 19 rynkach i prowadziłem testy odbiorowe CRM. Podczas spotkań 1:1 planowałem rozwój członków zespołu. Tworzyłem rozszerzenia Chrome do automatyzacji pracy.',
     'timeline.lead.advisage.role': 'WebDeveloper - Team Leader',
     'timeline.lead.advisage.desc': 'Projektowanie | DTP | Kodowanie stron WWW | Kontakt z klientem | QA | Manual testing | Dev tools',
     'timeline.lead.kopalnia.role': 'Współzałożyciel',
@@ -127,7 +127,7 @@ const translations = {
     'publications.subtitle': 'Moje wpisy na LinkedIn',
 
     // Phone Modal
-    'phone.hidden': 'Kliknij aby zobaczyć numer',
+    'phone.hidden': 'Kontakt telefoniczny',
     'phone.modal.title': 'Kontakt telefoniczny',
     'phone.modal.message': 'Preferuję kontakt mailowy. Numer telefonu podam po nawiązaniu kontaktu przez e-mail.',
     'phone.modal.email.cta': 'Napisz e-mail',
@@ -150,15 +150,15 @@ const translations = {
     'nav.contact': 'Contact',
 
     // Hero
-    'hero.role': 'IT Team Leader | Chaos & Adaptation Specialist',
-    'hero.tagline': 'Less copy-paste. More creativity.',
+    'hero.role': 'IT Team Leader & E-commerce Project Coordinator',
+    'hero.tagline': 'At Beliani I led the HTML/CSS team. I worked with marketing and engineering to improve our CRM, plan releases and test new features.',
     'hero.tagline_sub': 'Mniej copy-paste. Więcej kreatywności.',
     'hero.cta': 'Get to know me',
     'hero.linkedin': 'LinkedIn',
     'hero.linkedin_label': 'Connect with me',
     'hero.stat.years': 'years of experience',
-    'hero.stat.countries': 'countries collaboration',
-    'hero.stat.focus': 'driven automation',
+    'hero.stat.countries': 'European markets',
+    'hero.stat.focus': 'time spent on selected workflows after automation',
 
     // Manifesto
     'manifesto.title': 'My Approach',
@@ -214,13 +214,13 @@ const translations = {
     'timeline.kopalnia.desc': 'Building educational platform, product development, startup team management.',
 
     // Timeline tabs
-    'timeline.tab.leadership': 'LEADERSHIP Experience',
+    'timeline.tab.leadership': 'Leadership',
     'timeline.tab.it': 'IT Experience',
     'timeline.tab.graphic': 'Graphic Design | DTP',
 
     // Leadership Path
     'timeline.lead.beliani.role': 'Project Manager HTML/CSS Team Leader',
-    'timeline.lead.beliani.desc': 'Team management | 1:1 meetings | Work schedule creation | Employee development | Chrome Extension building | Automation creation | International collaboration with Copywriters from 18 countries | Task assignment | Documentation | Communication | QA',
+    'timeline.lead.beliani.desc': 'I prioritised work in Jira and Trello, coordinated campaigns across 19 markets and ran CRM acceptance tests. I coached team members in one-to-ones and built Chrome extensions to automate repetitive work.',
     'timeline.lead.advisage.role': 'WebDeveloper - Team Leader',
     'timeline.lead.advisage.desc': 'Design | DTP | Website coding | Client contact | QA | Manual testing | Dev tools',
     'timeline.lead.kopalnia.role': 'Co-founder',
@@ -265,7 +265,7 @@ const translations = {
     'publications.subtitle': 'My LinkedIn posts',
 
     // Phone Modal
-    'phone.hidden': 'Click to reveal number',
+    'phone.hidden': 'Phone contact',
     'phone.modal.title': 'Phone Contact',
     'phone.modal.message': 'I prefer email contact. I will share my phone number after initial email communication.',
     'phone.modal.email.cta': 'Send e-mail',
@@ -284,7 +284,22 @@ const translations = {
 let currentLang = localStorage.getItem('lang') || 'pl';
 
 // Apply translations
+const theme = document.getElementById('theme')
+function updateTheme(lang) {
+  const dark = document.documentElement.dataset.theme === 'dark'
+  theme.textContent = dark ? '☀' : '☾'
+  theme.setAttribute('aria-pressed', String(dark))
+  theme.setAttribute('aria-label', lang === 'en' ? 'Dark mode' : 'Tryb ciemny')
+}
+theme.addEventListener('click', () => {
+  const root = document.documentElement
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  try { localStorage.setItem('cv-theme', root.dataset.theme) } catch {}
+  updateTheme(currentLang)
+})
 function applyTranslations(lang) {
+  document.documentElement.lang = lang
+  updateTheme(lang)
   const t = translations[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -766,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Initialize neural network animation on specific sections
-  const sectionsWithAnimation = ['hero', 'timeline', 'skills', 'publications'];
+  const sectionsWithAnimation = matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)').matches && document.documentElement.dataset.theme === 'dark' ? ['skills'] : [];
   sectionsWithAnimation.forEach(sectionId => {
     const section = document.getElementById(sectionId);
     if (section) {
@@ -782,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
       margin: 20,
       nav: false,
       dots: true,
-      autoplay: true,
+      autoplay: false,
       autoplayTimeout: 5000,
       autoplayHoverPause: true,
       smartSpeed: 600,
